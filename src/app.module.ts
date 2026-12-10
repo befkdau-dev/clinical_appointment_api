@@ -18,9 +18,10 @@ import { DoctorsController } from './doctors/doctors.controller.js';
 import { DoctorsService } from './doctors/doctors.service.js';
 import { DoctorsModule } from './doctors/doctors.module.js';
 import { StatsModule } from './stats/stats.module.js';
+import { CommonModule } from './common/common.module.js';
 
 @Module({
-  imports: [AuthModule, UsersModule, AvailblityModule, AppointmentsModule, NotesModule, DoctorsModule, StatsModule],
+  imports: [AuthModule, UsersModule, AvailblityModule, AppointmentsModule, NotesModule, DoctorsModule, StatsModule, CommonModule],
   controllers: [AppController, AuthController, AvailblityController, AppointmentsController, NotesController, DoctorsController],
   providers: [AppService, AuthService, AvailblityService, AppointmentsService, NotesService, DoctorsService],
 })
