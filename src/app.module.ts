@@ -19,10 +19,14 @@ import { DoctorsService } from './doctors/doctors.service.js';
 import { DoctorsModule } from './doctors/doctors.module.js';
 import { StatsModule } from './stats/stats.module.js';
 import { CommonModule } from './common/common.module.js';
+import { DocumentsController } from './documents/documents.controller.js';
+import { DocumentsModule } from './documents/documents.module.js';
+import { ModuleService } from './module/module.service.js';
+import { NotificationsModule } from './notifications/notifications.module.js';
 
 @Module({
-  imports: [AuthModule, UsersModule, AvailblityModule, AppointmentsModule, NotesModule, DoctorsModule, StatsModule, CommonModule],
-  controllers: [AppController, AuthController, AvailblityController, AppointmentsController, NotesController, DoctorsController],
-  providers: [AppService, AuthService, AvailblityService, AppointmentsService, NotesService, DoctorsService],
+  imports: [AuthModule, UsersModule, AvailblityModule, AppointmentsModule, NotesModule, DoctorsModule, StatsModule, CommonModule, DocumentsModule, NotificationsModule],
+  controllers: [AppController, AuthController, AvailblityController, AppointmentsController, NotesController, DoctorsController, DocumentsController],
+  providers: [AppService, AuthService, AvailblityService, AppointmentsService, NotesService, DoctorsService, ModuleService],
 })
 export class AppModule {}
