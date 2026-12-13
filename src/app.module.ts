@@ -23,10 +23,11 @@ import { DocumentsController } from './documents/documents.controller.js';
 import { DocumentsModule } from './documents/documents.module.js';
 import { ModuleService } from './module/module.service.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
+import { MailService } from './mail/mail.service.js';
 
 @Module({
   imports: [AuthModule, UsersModule, AvailblityModule, AppointmentsModule, NotesModule, DoctorsModule, StatsModule, CommonModule, DocumentsModule, NotificationsModule],
   controllers: [AppController, AuthController, AvailblityController, AppointmentsController, NotesController, DoctorsController, DocumentsController],
-  providers: [AppService, AuthService, AvailblityService, AppointmentsService, NotesService, DoctorsService, ModuleService],
+  providers: [AppService, AuthService, AvailblityService, AppointmentsService, NotesService, DoctorsService, ModuleService, MailService],
 })
 export class AppModule {}
