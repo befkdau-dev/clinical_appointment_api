@@ -8,4 +8,5 @@ export interface AppointmentModel {
   status: AppointmentStatus;
   reason: string | null;
   createdAt: Date;
+  reminderSent: boolean;
 }
