@@ -1,15 +1,10 @@
-export interface Attachment {
-  name: string;
-  mimeType: string;
-  size: number;
-  content: Buffer;
-}
+import { fileInfo, StoredFile } from '../common/files.js';
 
 export interface MedicalNote {
   id: string;
   appointmentId: string;
   content: string;
-  attachment: Attachment | null;
+  attachment: StoredFile | null;
   createdAt: Date;
 }
 
@@ -18,11 +13,5 @@ export const toNoteView = (n: MedicalNote) => ({
   appointmentId: n.appointmentId,
   content: n.content,
   createdAt: n.createdAt,
-  attachment: n.attachment
-    ? {
-        name: n.attachment.name,
-        mimeType: n.attachment.mimeType,
-        size: n.attachment.size,
-      }
-    : null,
+  attachment: n.attachment ? fileInfo(n.attachment) : null,
 });
