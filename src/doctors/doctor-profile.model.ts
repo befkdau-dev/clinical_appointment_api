@@ -11,8 +11,10 @@ export interface DoctorProfile {
 
 export const toDoctorView = (d: DoctorProfile, user: User) => ({
   id: d.id,
+  userId: user.id,
   firstName: user.firstName,
   lastName: user.lastName,
+  hasPhoto: user.photo !== null,
   specialty: d.specialty,
   biography: d.biography,
   yearsOfExperience: d.yearsOfExperience,
