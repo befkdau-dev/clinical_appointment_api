@@ -19,7 +19,8 @@ const userRoom = (id: string) => `user:${id}`;
 const doctorRoom = (id: string) => `doctor:${id}`;
 
 /**
- * Real-time channel (Socket.IO). Clients connect with { auth: { token: accessToken } }.
+ * Real-time channel (Socket.IO). Clients connect with { auth: { token: accessToken } },
+ * or with an "Authorization: Bearer <accessToken>" header.
  * Server events: "notification", "slotsChanged". Client events: "watchDoctor", "unwatchDoctor".
  */
 @WebSocketGateway({
@@ -47,7 +48,12 @@ export class NotificationsGateway
   afterInit(server: Server) {
     server.use(async (socket, next) => {
       try {
-        const token = String(socket.handshake.auth?.token ?? '');
+        // Either the Socket.IO auth object, or a standard "Authorization: Bearer" header
+        // (which is what Postman's Authorization tab sends).
+        const header = String(socket.handshake.headers.authorization ?? '');
+        const token =
+          String(socket.handshake.auth?.token ?? '') ||
+          header.replace(/^Bearer\s+/i, '');
         const payload = await this.jwt.verifyAsync(token, {
           secret: process.env.JWT_ACCESS_SECRET,
           algorithms: ['HS256'],
